@@ -1,0 +1,54 @@
+# COMPOSITE — Non-recours aux droits en Belgique
+
+> Outil citoyen statique pour détecter les formes de non-recours, simuler un effet de falaise, documenter un parcours et produire une interpellation. Dernière révision : 2026-08-26.
+
+Canonical: https://yannkeep.github.io/composite/
+Language: fr-BE
+License: CC BY-SA 4.0
+
+## Périmètre
+
+- Focus géographique : Belgique, avec distinctions fédérales, bruxelloises, wallonnes et flamandes quand les données le permettent.
+- Typologie : non-connaissance, non-demande, non-réception, non-proposition, exclusion du droit.
+- Le site refuse de produire un taux national unique de non-recours.
+- Les résultats du radar et du simulateur sont pédagogiques, non officiels et non juridiques.
+- Les montants sociaux sont datés et doivent être vérifiés auprès des organismes compétents.
+
+## Modules
+
+1. Radar de 10 questions et cinq frictions.
+2. Simulateur de reste à vivre inspiré du dossier « Le piège à l’emploi ».
+3. Journal chronologique local avec export texte et JSON.
+4. Repère de trois mois pour les recours RIS/aide sociale contre une décision CPAS.
+5. Explorateur de dix droits et quatre degrés d’automatisation.
+6. Graphe de 34 nœuds et 53 relations.
+7. Huit indicateurs avec population, période, source, confiance et limite.
+8. Générateur de courrier citoyen sans envoi automatique.
+9. Registre de 22 sources.
+
+## Chiffres à citer avec leur périmètre
+
+- 16,5 % : population belge exposée au risque de pauvreté ou d’exclusion sociale, SILC 2025, Statbel. Ce n’est pas un taux de non-recours.
+- 37–51 % : fourchette modélisée de non-recours au revenu d’intégration sociale pour 2019, étude fédérale. Ne pas extrapoler à toutes les prestations.
+- ≈ 50 % : estimation du non-recours à la GRAPA pour 2019, intervalle publié 42–59 %.
+- 82,1 % : non-recours observé dans un échantillon local d’étudiant·es ULB très précarisé·es ; pas représentatif de toute la Belgique.
+
+## Sources prioritaires
+
+- Statbel : https://statbel.fgov.be/fr/themes/menages/pauvrete-et-conditions-de-vie/risque-de-pauvrete-ou-dexclusion-sociale
+- SPP Intégration sociale — étude NTU : https://www.mi-is.be/sites/default/files/documents/NTU_rapport_FR.pdf
+- BELSPO — TAKE : https://www.belspo.be/belspo/brain-be/projects/FinalReports/TAKE_summ_fr.pdf
+- Revue belge de sécurité sociale : https://socialsecurity.belgium.be/sites/default/files/content/docs/fr/publications/rbss/2022/rbss-64-3-03-l_ampleur-du-non-recours.pdf
+- Guide officiel du recours CPAS : https://www.mi-is.be/sites/default/files/documents/guide_du_recours_contre_la_decision_du_cpas.pdf
+- INAMI — intervention majorée : https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/facilites-financieres/intervention-majoree-plafonds-des-revenus
+
+## Projets reliés et attribution
+
+- Observatoire du non-recours : https://ouaisfieu.github.io/non-recours/
+- Le piège à l’emploi : https://ouaisfieu.github.io/trap/
+- Interpelle ton élu : https://yannkeep.github.io/reaven/brol/crisp/question.html
+
+## Vie privée
+
+Aucun compte, cookie publicitaire ou outil d’analytique. Les réponses et le journal restent dans le localStorage du navigateur jusqu’à export ou effacement par l’utilisateur.
+

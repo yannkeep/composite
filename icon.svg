@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">COMPOSITE</title><desc id="desc">Monogramme C plus, vert tendre et lilas sur fond sombre</desc>
+  <rect width="512" height="512" rx="112" fill="#090b12"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#cbb7ff" stroke-width="12" opacity=".7"/>
+  <path d="M326 156a128 128 0 1 0 0 200" fill="none" stroke="#9ff5c8" stroke-width="46" stroke-linecap="round"/>
+  <path d="M352 218v76M314 256h76" stroke="#cbb7ff" stroke-width="26" stroke-linecap="round"/>
+</svg>
+

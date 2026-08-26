@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr-BE" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>COMPOSITE — Détecter, documenter et combattre le non-recours aux droits en Belgique</title>
+  <meta name="description" content="Outil citoyen local et sans traçage : radar du non-recours, simulateur de falaise sociale, dossier de preuves, graphe des droits et générateur d’interpellation pour la Belgique.">
+  <meta name="author" content="Projet COMPOSITE — documentation citoyenne indépendante">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#090b12">
+  <link rel="canonical" href="https://yannkeep.github.io/composite/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BE">
+  <meta property="og:title" content="COMPOSITE — Les droits n’existent que s’ils sont atteints">
+  <meta property="og:description" content="Détecter le non-recours, mesurer les effets de falaise, constituer un dossier et agir — sans transmettre aucune donnée.">
+  <meta property="og:url" content="https://yannkeep.github.io/composite/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebSite","@id":"https://yannkeep.github.io/composite/#website","url":"https://yannkeep.github.io/composite/","name":"COMPOSITE — Non-recours aux droits en Belgique","inLanguage":"fr-BE","license":"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"},
+      {"@type":"WebApplication","@id":"https://yannkeep.github.io/composite/#app","name":"COMPOSITE","applicationCategory":"GovernmentApplication","applicationSubCategory":"Outil citoyen d’accès aux droits","operatingSystem":"Tout navigateur moderne","isAccessibleForFree":true,"browserRequirements":"JavaScript recommandé ; contenu essentiel accessible sans JavaScript","permissions":"Aucune. Calculs et données personnelles restent dans le navigateur.","featureList":["Radar du non-recours","Simulateur de reste à vivre","Journal de preuves local","Explorateur de droits","Graphe interactif","Générateur de courrier citoyen","Export et import JSON"],"url":"https://yannkeep.github.io/composite/"},
+      {"@type":"Dataset","@id":"https://yannkeep.github.io/composite/#dataset","name":"Indicateurs documentés du non-recours aux droits en Belgique","description":"Huit indicateurs assortis de leur périmètre, période, source et limite méthodologique.","creator":{"@id":"https://yannkeep.github.io/composite/#website"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.fr","spatialCoverage":{"@type":"Country","name":"Belgique"},"temporalCoverage":"2019/2026","distribution":{"@type":"DataDownload","encodingFormat":"application/javascript","contentUrl":"https://yannkeep.github.io/composite/assets/js/data.js"}},
+      {"@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Le résultat du simulateur a-t-il une valeur officielle ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il s’agit d’un repérage pédagogique fondé sur des montants datés et des hypothèses moyennes. Une situation réelle doit être vérifiée auprès du CPAS, de la mutualité, d’un syndicat ou d’un professionnel du droit."}},
+        {"@type":"Question","name":"Mes réponses sont-elles envoyées à un serveur ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le calcul et le journal s’exécutent sur l’appareil. Aucun cookie publicitaire ni traceur n’est utilisé. L’utilisateur choisit explicitement les exports qu’il télécharge."}},
+        {"@type":"Question","name":"Existe-t-il un taux unique de non-recours en Belgique ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les estimations varient fortement selon le droit, l’année, la population, le territoire, la source et la méthode. COMPOSITE conserve ces périmètres au lieu de produire une moyenne trompeuse."}}
+      ]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <noscript><p class="noscript">Le dossier reste lisible sans JavaScript. Les calculs, le graphe, le journal local et le générateur nécessitent JavaScript.</p></noscript>
+
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#top" aria-label="COMPOSITE — accueil">
+        <span class="brand__mark" aria-hidden="true">C+</span><span class="brand__text">COMPOSITE</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#radar">Détecter</a><a href="#falaise">Calculer</a><a href="#dossier">Documenter</a><a href="#graphe">Relier</a><a href="#agir">Agir</a><a href="#preuves">Sources</a>
+      </nav>
+      <div class="tools" aria-label="Réglages du site">
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" title="Ouvrir le menu">≡</button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Changer le thème" aria-label="Changer le thème">◐</button>
+        <button class="icon-btn" id="contrastToggle" type="button" title="Contraste renforcé" aria-label="Activer le contraste renforcé">◩</button>
+        <button class="icon-btn" id="dataOpen" type="button" title="Importer ou exporter mes données" aria-label="Importer ou exporter mes données">⇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">Observatoire + simulateur + dossier + action</p>
+          <h1 id="hero-title">Vos droits <span>en actes.</span></h1>
+          <p class="lede">Un droit inconnu, impraticable ou jamais proposé n’est pas un droit effectif. COMPOSITE repère les frictions, mesure une éventuelle falaise financière, rassemble les preuves et transforme le constat en démarche vérifiable.</p>
+          <div class="hero__actions">
+            <a class="button" href="#radar">Lancer le diagnostic <span aria-hidden="true">→</span></a>
+            <a class="button button--ghost" href="#mode-emploi">Voir le parcours en 4 temps</a>
+          </div>
+        </div>
+        <div class="signal" aria-label="Visualisation des cinq formes de non-recours">
+          <div class="signal__beam" aria-hidden="true"></div>
+          <div class="signal__core"><div><b>5</b><span>formes de<br>non-recours</span></div></div>
+          <span class="signal__tag">non-connaissance</span><span class="signal__tag">non-demande</span><span class="signal__tag">non-réception</span><span class="signal__tag">non-proposition</span><span class="signal__tag">exclusion du droit</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Garanties de l’outil">
+      <div class="wrap trust-strip__in">
+        <div class="trust-item"><b>Local</b><span>Calculs sur votre appareil</span></div>
+        <div class="trust-item"><b>Traçable</b><span>Chaque chiffre garde son périmètre</span></div>
+        <div class="trust-item"><b>Réversible</b><span>Import, export et effacement</span></div>
+        <div class="trust-item"><b>Sans compte</b><span>Aucun cookie, aucun traceur</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="mode-emploi" aria-labelledby="mode-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">00 · Le protocole</p><h2 id="mode-title">Voir, juger, agir — avec des preuves.</h2></div>
+          <p class="section-intro">COMPOSITE relie trois registres : la lecture systémique de l’observatoire du non-recours, l’arithmétique sociale du dossier <a href="https://ouaisfieu.github.io/trap/">Le piège à l’emploi</a>, et la capacité d’interpellation du prototype <a href="https://yannkeep.github.io/reaven/brol/crisp/question.html">Interpelle ton élu</a>.</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow__step"><span class="workflow__n">01</span><h3>Détecter</h3><p>Distinguer ignorance, renoncement, blocage, défaut de proposition et exclusion.</p></article>
+          <article class="workflow__step"><span class="workflow__n">02</span><h3>Calculer</h3><p>Tester le passage d’un statut à l’emploi sans confondre revenu direct et reste à vivre.</p></article>
+          <article class="workflow__step"><span class="workflow__n">03</span><h3>Documenter</h3><p>Noter les dates, décisions, demandes et pièces utiles dans un journal local exportable.</p></article>
+          <article class="workflow__step"><span class="workflow__n">04</span><h3>Agir</h3><p>Produire une demande claire, située et sourcée — sans transformer un outil en conseil juridique.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="radar" aria-labelledby="radar-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">01 · Radar</p><h2 id="radar-title">Où le droit s’est-il perdu ?</h2></div>
+          <p class="section-intro">Ce questionnaire ne décide pas de votre éligibilité. Il repère les endroits où une démarche a pu se briser et propose la prochaine preuve utile.</p>
+        </div>
+        <div class="radar-layout">
+          <form class="panel" id="radarForm">
+            <div class="panel__head"><h3>10 signaux faibles</h3><span class="status">calcul local</span></div>
+            <div class="panel__body" id="radarQuestions">
+              <p class="notice">Répondez selon ce que vous avez réellement vécu. « Je ne sais pas » est une information pertinente, pas une mauvaise réponse.</p>
+            </div>
+          </form>
+          <aside class="panel result-sticky" aria-live="polite" aria-labelledby="radar-result-title">
+            <div class="panel__head"><h3 id="radar-result-title">Lecture du parcours</h3><span class="status">indicatif</span></div>
+            <div class="panel__body">
+              <div class="chart-box"><canvas id="radarCanvas" width="420" height="420" aria-label="Radar des cinq formes de non-recours"></canvas></div>
+              <h3 class="result-title" id="radarDominant">Répondez aux questions</h3>
+              <p class="result-copy" id="radarAdvice">Le profil apparaîtra ici sans quitter votre appareil.</p>
+              <div class="score-list" id="radarScores"></div>
+              <div class="cluster" style="margin-top:1rem"><button class="button button--small" id="radarSave" type="button">Ajouter au dossier</button><button class="button button--ghost button--small" id="radarReset" type="button">Recommencer</button></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="falaise" aria-labelledby="falaise-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">02 · Effet de falaise</p><h2 id="falaise-title">Ce qui entre. Ce qui disparaît. Ce qui reste.</h2></div>
+          <p class="section-intro">Un emploi peut augmenter le revenu direct tout en réduisant le reste à vivre de certains ménages. Le calcul distingue ces étages et date chaque paramètre sensible.</p>
+        </div>
+        <div class="sim-layout">
+          <form class="panel" id="simForm">
+            <div class="panel__head"><h3>Scénario de reprise d’emploi</h3><span class="status">références 2026</span></div>
+            <div class="panel__body">
+              <div class="field-grid">
+                <div class="field"><label for="simHousehold">Ménage</label><select id="simHousehold"><option value="parent" selected>Parent isolé avec enfant(s)</option><option value="isole">Personne isolée</option><option value="couple">Couple avec enfant(s)</option><option value="cohabitant">Cohabitant sans enfant</option></select></div>
+                <div class="field"><label for="simChildren">Enfants à charge</label><input id="simChildren" type="number" min="0" max="10" value="1"></div>
+                <div class="field"><label for="simRegion">Région</label><select id="simRegion"><option value="bruxelles">Bruxelles-Capitale</option><option value="wallonie" selected>Wallonie</option><option value="flandre">Flandre</option></select></div>
+                <div class="field"><label for="simCare">Usage des soins</label><select id="simCare"><option value="faible">Faible</option><option value="moyenne" selected>Suivi régulier</option><option value="elevee">Élevé</option></select></div>
+                <div class="field"><label for="simAllowance">Revenu actuel net / mois</label><input id="simAllowance" type="number" min="0" step="0.01" value="1811.57"><small>Prérempli avec le RIS famille du dossier source.</small></div>
+                <div class="field"><label for="simGross">Salaire brut temps plein / mois</label><input id="simGross" type="number" min="0" step="0.01" value="2189.81"><small>RMMMG au 1er avril 2026 dans le dossier source.</small></div>
+                <div class="field"><label for="simRate">Régime de travail</label><select id="simRate"><option value="1" selected>Temps plein</option><option value="0.8">4/5 temps</option><option value="0.5">Mi-temps</option></select></div>
+                <div class="field"><label for="simNet">Salaire net estimé / mois</label><input id="simNet" type="number" min="0" step="0.01" value="2070"><small>Modifiable si vous connaissez le net exact.</small></div>
+              </div>
+              <fieldset><legend class="subhead" style="margin-top:1.2rem">Droits et coûts concernés</legend><div class="checks">
+                <label class="check"><input type="checkbox" id="lossBim" checked><span>BIM et tickets modérateurs</span></label>
+                <label class="check"><input type="checkbox" id="lossEnergy" checked><span>Tarif social énergie (~41,67 €/mois)</span></label>
+                <label class="check"><input type="checkbox" id="lossWater" checked><span>Fonds social de l’eau wallon (~54,08 €/mois)</span></label>
+                <label class="check"><input type="checkbox" id="lossTransport" checked><span>Tarif social transport</span></label>
+                <label class="check"><input type="checkbox" id="lossTax" checked><span>Exonération communale (~12,72 €/mois)</span></label>
+                <label class="check"><input type="checkbox" id="lossRent"><span>Allocation loyer bruxelloise (~190,46 €/mois)</span></label>
+                <label class="check"><input type="checkbox" id="lossCare" checked><span>Surcoût de garde (~150 €/enfant)</span></label>
+                <label class="check"><input type="checkbox" id="lossCar"><span>Voiture nécessaire (~273 €/mois)</span></label>
+              </div></fieldset>
+              <p class="notice">Hypothèses pédagogiques et moyennes : elles ne reflètent ni toutes les communes ni toutes les situations. Vérifiez les montants en vigueur avant une décision.</p>
+            </div>
+          </form>
+          <aside class="panel result-sticky" aria-live="polite">
+            <div class="panel__head"><h3>Bilan mensuel estimé</h3><span class="status">non officiel</span></div>
+            <div class="panel__body">
+              <div class="verdict" id="simVerdict"><span class="verdict__label">Variation du reste à vivre</span><strong class="verdict__value" id="simValue">—</strong><span id="simSub">Renseignez votre scénario</span></div>
+              <div class="meter" id="simMeter" aria-label="Répartition du gain salarial"></div><p class="result-copy" id="simLegend"></p>
+              <table class="ledger"><caption class="vh">Détail du calcul</caption><tbody id="simLedger"></tbody></table>
+              <div id="simNotes"></div>
+              <div class="cluster" style="margin-top:1rem"><button class="button button--small" id="simSave" type="button">Ajouter au dossier</button><a class="button button--ghost button--small" href="https://ouaisfieu.github.io/trap/simulateur/">Ouvrir le simulateur source</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="dossier" aria-labelledby="dossier-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">03 · Mémoire locale</p><h2 id="dossier-title">Un dossier qui vous appartient.</h2></div>
+          <p class="section-intro">Une date oubliée peut fermer un recours. Le journal conserve sur cet appareil vos demandes, décisions et pièces. Exportez-le régulièrement si ces éléments comptent.</p>
+        </div>
+        <div class="case-layout">
+          <form class="panel" id="caseForm">
+            <div class="panel__head"><h3>Ajouter une étape</h3><span class="status">stockage local</span></div>
+            <div class="panel__body">
+              <div class="field-grid">
+                <div class="field"><label for="eventDate">Date</label><input id="eventDate" type="date" required></div>
+                <div class="field"><label for="eventOrg">Organisme</label><input id="eventOrg" type="text" maxlength="80" placeholder="CPAS, mutualité, administration…" required></div>
+                <div class="field field--wide"><label for="eventType">Type d’étape</label><select id="eventType"><option>Demande introduite</option><option>Accusé de réception</option><option>Pièce transmise</option><option>Entretien ou appel</option><option>Décision reçue</option><option>Refus ou absence de réponse</option><option>Recours introduit</option><option>Note personnelle</option></select></div>
+                <div class="field field--wide"><label for="eventNote">Faits, référence et preuve disponible</label><textarea id="eventNote" maxlength="1200" placeholder="Décrivez les faits sans enregistrer plus de données sensibles que nécessaire."></textarea></div>
+              </div>
+              <button class="button" type="submit" style="margin-top:1rem">Ajouter au journal</button>
+              <p class="notice notice--mint" style="margin-top:1rem">Conseil pratique : conservez hors de ce site les lettres, enveloppes, captures et accusés de réception originaux.</p>
+            </div>
+          </form>
+          <div class="panel">
+            <div class="panel__head"><h3>Chronologie</h3><span class="status" id="caseCount">0 étape</span></div>
+            <div class="panel__body">
+              <div class="deadline" id="deadlineBox">
+                <div class="field"><label for="decisionDate">Date de notification d’une décision CPAS</label><input id="decisionDate" type="date"><small>Repère pédagogique du délai de trois mois pour le RIS et l’aide sociale. D’autres décisions suivent d’autres délais.</small></div>
+                <b id="deadlineText">Aucune date renseignée</b>
+              </div>
+              <div class="event-list" id="eventList"><p class="empty">Le journal est vide. Les résultats du radar et du simulateur peuvent aussi y être ajoutés.</p></div>
+              <div class="case-toolbar"><button class="button button--ghost button--small" id="caseMarkdown" type="button">Exporter en texte</button><button class="button button--ghost button--small" id="casePrint" type="button">Imprimer</button><button class="button button--danger button--small" id="caseClear" type="button">Effacer le journal</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="droits" aria-labelledby="droits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">04 · Explorateur</p><h2 id="droits-title">Dix portes. Quatre degrés d’automatisation.</h2></div>
+          <p class="section-intro">Niveau 1 : demande active. Niveau 2 : signalement ou simplification. Niveau 3 : droit souche déclenchant d’autres avantages. Niveau 4 : octroi largement automatique. L’automatisation ne supprime jamais tout risque d’erreur.</p>
+        </div>
+        <div class="filterbar"><input id="rightsSearch" type="search" placeholder="Rechercher un droit, un obstacle, une action…" aria-label="Rechercher dans les droits"><select id="rightsLevel" aria-label="Filtrer par niveau d’automatisation"><option value="all">Tous les niveaux</option><option value="1">Niveau 1 — demande</option><option value="2">Niveau 2 — proactif</option><option value="3">Niveau 3 — cascade</option><option value="4">Niveau 4 — automatique</option></select></div>
+        <div class="rights-grid" id="rightsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="graphe" aria-labelledby="graphe-title">
+      <div class="wide">
+        <div class="section-head wrap">
+          <div><p class="chapter">05 · Vue réseau</p><h2 id="graphe-title">Le non-recours n’est jamais un nœud isolé.</h2></div>
+          <p class="section-intro">Explorez les relations entre publics, frictions, droits, institutions, mécanismes et actions. Cliquez ou touchez un nœud pour voir ses connexions.</p>
+        </div>
+        <div class="panel graph-shell">
+          <div class="graph-stage"><canvas id="graphCanvas" width="1000" height="620" tabindex="0" role="img" aria-label="Graphe interactif de 34 nœuds et 53 relations"></canvas><div class="graph-legend" aria-hidden="true"><span>publics</span><span>frictions</span><span>droits</span><span>institutions</span><span>mécanismes</span><span>actions</span></div></div>
+          <aside class="graph-inspector" id="graphInspector">
+            <div class="graph-stats"><div><b>34</b><span>nœuds</span></div><div><b>53</b><span>relations</span></div></div>
+            <h3>Sélectionnez un nœud</h3><p>Le graphe montre une hypothèse de parcours, pas une causalité statistique. Les liens servent à raisonner et à naviguer dans le dossier.</p>
+            <p class="notice">Clavier : utilisez Tab pour atteindre le graphe puis les flèches gauche et droite pour parcourir les nœuds.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atlas" aria-labelledby="atlas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">06 · Atlas des mesures</p><h2 id="atlas-title">Pas de faux taux national.</h2></div>
+          <p class="section-intro">Les valeurs ne sont comparables qu’avec leur droit, leur population, leur période et leur méthode. Les barres visualisent une fourchette interne à chaque indicateur, pas un classement.</p>
+        </div>
+        <div class="indicators" id="indicatorGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="agir" aria-labelledby="agir-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">07 · Interpellation</p><h2 id="agir-title">Du signal à une demande précise.</h2></div>
+          <p class="section-intro">Le générateur utilise votre angle, et seulement si vous le choisissez, un résumé local de votre dossier. Relisez, retirez les données sensibles et adaptez chaque phrase avant envoi.</p>
+        </div>
+        <div class="action-layout">
+          <form class="panel" id="letterForm">
+            <div class="panel__head"><h3>Composer la démarche</h3><span class="status">aucun envoi automatique</span></div>
+            <div class="panel__body">
+              <div class="field-grid">
+                <div class="field"><label for="recipientType">Destinataire</label><select id="recipientType"><option value="cpas">Présidence ou direction du CPAS</option><option value="mutualite">Mutualité</option><option value="administration">Administration compétente</option><option value="elu">Mandataire politique</option><option value="mediateur">Médiateur ou service de plainte</option></select></div>
+                <div class="field"><label for="recipientName">Nom ou service (facultatif)</label><input id="recipientName" maxlength="100" placeholder="Service droits sociaux"></div>
+                <div class="field field--wide"><label for="recipientEmail">Adresse e-mail (facultatif)</label><input id="recipientEmail" type="email" maxlength="160" placeholder="À vérifier sur un site officiel"></div>
+                <div class="field field--wide"><label for="letterAngle">Angle</label><select id="letterAngle"><option value="information">Obligation d’information et de conseil</option><option value="access">Maintien d’un accès humain et non numérique</option><option value="automation">Automatisation et détection proactive</option><option value="decision">Décision motivée, accusé et voies de recours</option><option value="policy">Interpeller sur l’effectivité des droits</option></select></div>
+                <div class="field field--wide"><label for="letterAsk">Demande concrète</label><textarea id="letterAsk" maxlength="900" placeholder="Ex. : confirmer par écrit la réception de ma demande, identifier le service compétent et préciser les prochaines étapes."></textarea></div>
+              </div>
+              <label class="check" style="margin-top:1rem"><input type="checkbox" id="includeCase"><span>Inclure une chronologie synthétique du journal local</span></label>
+              <button class="button" type="submit" style="margin-top:1rem">Générer le courrier</button>
+              <p class="notice notice--danger" style="margin-top:1rem">Ce modèle ne remplace ni un recours formel ni un avis juridique. Un e-mail ordinaire ne suspend généralement pas un délai.</p>
+            </div>
+          </form>
+          <div class="panel result-sticky">
+            <div class="panel__head"><h3>Texte à relire</h3><span class="status">brouillon</span></div>
+            <div class="panel__body"><div class="mail-meta"><b id="letterTo">À : —</b><b id="letterSubject">Objet : —</b></div><div class="mail-preview" id="letterPreview">Choisissez un angle et formulez une demande concrète.</div><div class="cluster" style="margin-top:1rem"><button class="button button--small" id="letterCopy" type="button">Copier</button><button class="button button--ghost button--small" id="letterMail" type="button">Ouvrir dans Mail</button><button class="button button--ghost button--small" id="letterSave" type="button">Ajouter au dossier</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preuves" aria-labelledby="preuves-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">08 · Registre des preuves</p><h2 id="preuves-title">22 sources. Leurs forces. Leurs limites.</h2></div>
+          <p class="section-intro">Priorité aux administrations, instituts statistiques, publications scientifiques et textes juridiques. Les deux projets sources sont crédités comme inspiration fonctionnelle, pas comme autorités officielles.</p>
+        </div>
+        <div class="filterbar"><input id="sourceSearch" type="search" placeholder="Rechercher Statbel, RIS, automatisation…" aria-label="Rechercher une source"><select id="sourceType" aria-label="Filtrer les sources par type"><option value="all">Tous les types</option></select></div>
+        <div class="sources-grid" id="sourcesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="methode" aria-labelledby="methode-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="chapter">09 · Méthode et limites</p><h2 id="methode-title">Une boussole, pas un guichet.</h2></div>
+          <p class="section-intro">Le site organise l’incertitude au lieu de la masquer. Les chiffres sociaux sont indexés, les compétences sont fragmentées et les décisions individuelles dépendent de faits que ce navigateur ne peut connaître.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card"><h3>Périmètres conservés</h3><p>Chaque mesure garde population, territoire, année, méthode et marge d’incertitude. Les taux ne sont pas additionnés.</p></article>
+          <article class="method-card"><h3>Progressive enhancement</h3><p>Le contenu est visible par défaut. Si un module échoue, les autres restent utilisables et aucun script ne peut rendre la page invisible.</p></article>
+          <article class="method-card"><h3>Prudence juridique</h3><p>Le repère de trois mois concerne le RIS et l’aide sociale. Vérifiez toujours la décision et demandez rapidement un avis qualifié.</p></article>
+          <article class="method-card"><h3>Calcul explicable</h3><p>Le simulateur affiche revenus, frais, droits présumés perdus et hypothèses, au lieu de produire un verdict opaque.</p></article>
+          <article class="method-card"><h3>Données minimales</h3><p>Tout reste local. Évitez malgré tout de saisir des numéros nationaux, données médicales détaillées ou pièces confidentielles.</p></article>
+          <article class="method-card"><h3>Réutilisation critique</h3><p>Code et contenu sont ouverts à l’audit. Toute réutilisation doit conserver les avertissements, dates et attributions.</p></article>
+        </div>
+        <details style="margin-top:1.2rem"><summary><strong>Ce que COMPOSITE n’affirme pas</strong></summary><p class="section-intro" style="margin-top:.7rem">Il n’affirme pas que toutes les personnes éligibles ignorent leurs droits, que tout emploi appauvrit, que l’automatisation résout tout, ni qu’une responsabilité publique est acquise dans une situation individuelle. Il aide à formuler les bonnes questions et à conserver des traces.</p></details>
+      </div>
+    </section>
+
+    <section class="privacy-band" id="confidentialite" aria-labelledby="privacy-title">
+      <div class="wrap privacy-band__in"><h2 id="privacy-title">Zéro donnée collectée.</h2><p>Aucun compte, aucun cookie publicitaire, aucun outil d’analytique. Le journal utilise le stockage local du navigateur ; vous pouvez l’exporter ou l’effacer à tout moment.</p></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div><h2>COMPOSITE</h2><p>Outil indépendant de documentation et d’éducation permanente sur le non-recours aux droits en Belgique. Il ne constitue ni un conseil juridique, ni une décision d’éligibilité, ni un calcul financier officiel.</p></div>
+        <div><h2>Parcours</h2><ul><li><a href="#radar">Radar</a></li><li><a href="#falaise">Falaise</a></li><li><a href="#dossier">Dossier</a></li><li><a href="#agir">Interpellation</a></li></ul></div>
+        <div><h2>Projets reliés</h2><ul><li><a href="https://ouaisfieu.github.io/non-recours/">Observatoire du non-recours</a></li><li><a href="https://ouaisfieu.github.io/trap/">Le piège à l’emploi</a></li><li><a href="https://yannkeep.github.io/reaven/brol/crisp/question.html">Interpelle ton élu</a></li></ul></div>
+        <div><h2>Publication</h2><ul><li><a href="https://github.com/yannkeep/composite">Code source</a></li><li><a href="llms.txt">llms.txt</a></li><li><a href="sitemap.xml">Plan XML</a></li><li><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a></li></ul></div>
+      </div>
+      <div class="foot__legal"><p>Dernière révision éditoriale : <time datetime="2026-08-26">26 août 2026</time>. Montants sociaux à revérifier auprès des organismes officiels. Aucun tracking · Aucun cookie · Zéro donnée collectée.</p></div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="dataModal" aria-labelledby="data-title">
+    <div class="modal__box">
+      <div class="modal__head"><h2 id="data-title">Mes données locales</h2><button class="icon-btn" id="dataClose" type="button" aria-label="Fermer">×</button></div>
+      <p class="result-copy">L’export JSON contient le journal, la date de décision et les derniers résultats enregistrés. Gardez ce fichier en lieu sûr.</p>
+      <div class="cluster"><button class="button" id="exportAll" type="button">Exporter JSON</button><label class="button button--ghost" for="importAll">Importer JSON</label><input class="vh" id="importAll" type="file" accept="application/json,.json"><button class="button button--danger" id="eraseAll" type="button">Tout effacer</button></div>
+      <p class="notice" id="storageInfo" style="margin-top:1rem">État du stockage local en cours de lecture…</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

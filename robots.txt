@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yannkeep.github.io/composite/sitemap.xml
+
